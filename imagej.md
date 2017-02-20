@@ -22,7 +22,7 @@ ImageJ JVM memory settings (heap and stack) can be configured from Atlas. By def
 
 ### Map Tools
 
-Map Tools is a toolbox for creating maps (see [[Map page | map]]). This toolbox is an ImageJ plugin that requires an image or folder with images and the following parameters as input.
+Map Tools is a toolbox for creating maps (see [[Map page | map]]). This toolbox is an ImageJ plugin that requires an image or folder with images and the following parameters as input:
 
 - **Map name** (default: "map").
 - **Pixel tiles dimension** (default: 256).
@@ -45,14 +45,36 @@ This option is intended to create a map (or layer) from a big image which is spl
 
 When using this option, a dialog will be opened to choose the left upper corner image, then Atlas needs to combine all images and the user will be asked to configure previously defined parameters and three additional image combination parameters:
 
-- **Initial slice** (default: 1)
-- **Last slice** (default: 1)
+- **Initial slice** (default: 1).
+- **Last slice** (default: 1).
 - **Scale** (default: 1.000): the combined image scale, this parameter goes from 0 to 1 (original size).
 
 When this task finishes, the map can be added to the workspace, or the layer can be added to a map in the workspace.
 
 ### Object Detection
 
+Object detection is a tool for detecting objects in an image. For this purpose, obj_detection ImageJ plugin is used, which calculates object centroids using image segmentation techniques.
+Atlas allows to detect objects from a single image, or from a folder with many images, in both cases, following parameters can be configured:
+
+- **Minimum radius** (default: 1): MaxLoGs Min R parameter.
+- **Maximum radius** (default: 5): MaxLoGs Max R parameter.
+- **By** (default: 1): MaxLoGs step parameter.
+- **Threshold method** (default: "Moments").
+- **Minimum** (default: 1).
+- **Maximum** (default: -1).
+- **Fraction** (default: 0.500).
+- **Tolerance** (default: 0).
+- **Output folder**: the path where detected objects data will be saved, usually the folder with the map of the image being processed is used.
+
+When this task finishes, the layer with detected objects data (called points layer) can be added to a map in the workspace.
+
 ### Holes Detection
 
+Holes detection is a tool for detecting holes in an image. For this purpose, obj_detection ImageJ plugin is used, which calculates holes using median filtering and thresholding.
+Atlas allows to detect holes from a single image, or from a folder with many images, in both cases, following parameters can be configured:
 
+- **Radius of median filter** (default: 10).
+- **Threshold** (default: 250).
+- **Output folder**: the path where detected holes data will be saved, usually the folder with the map of the image being processed is used.
+
+When this task finishes, the layer with detected holes data (called pixels layer) can be added to a map in the workspace.
