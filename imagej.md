@@ -5,6 +5,7 @@ Atlas use ImageJ tool for performing some of the available image processing task
 ImageJ is written in Java and needs Java Runtine Environment (JRE - http://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html) installed in the system to work. In order to avoid possible performance issues (memory issues), installed JRE version must match with the operating system architecture (32bit / 64bit).
 
 This plugin can be used from "Imagej" submenu in the application menu. Five main tasks can be done:
+
 1. Launch ImageJ interface.
 2. Configure ImageJ execution options.
 3. Map creation.
